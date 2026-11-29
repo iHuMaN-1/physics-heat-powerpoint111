@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>درجة الحرارة والطاقة الحرارية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050816;--c1:#22d3ee;--c2:#f59e0b;--c3:#f43f5e;--t:#eef2ff;--m:#a5b4e0}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--t);font-family:Tajawal,'Segoe UI',Tahoma,sans-serif}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.4;animation:fl 12s ease-in-out infinite alternate}
+.o1{width:46vw;height:46vw;background:#0891b2;top:-15vw;right:-10vw}.o2{width:40vw;height:40vw;background:#7c3aed;bottom:-15vw;left:-8vw;animation-delay:-4s}.o3{width:28vw;height:28vw;background:#ea580c;top:35%;left:35%;opacity:.18;animation-delay:-8s}
+@keyframes fl{to{transform:translate(6vw,-5vh) scale(1.2)}}
+.deck{position:fixed;inset:0;perspective:1600px}
+.s{position:absolute;inset:0;padding:5vh 6vw 11vh;display:flex;flex-direction:column;justify-content:center;gap:2.5vh;opacity:0;visibility:hidden;transform:translateX(-30%) rotateY(35deg) scale(.85);transition:all .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.s.p{transform:translateX(30%) rotateY(-35deg) scale(.85)}
+.s.on{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+@keyframes in{from{opacity:0;transform:translateY(40px) rotateX(-20deg) scale(.92);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.a{opacity:0}.on .a{animation:in .9s cubic-bezier(.2,.8,.2,1) calc(.3s + var(--i,0)*.13s) both}
+h1,h2{font-weight:900;background:linear-gradient(90deg,#67e8f9,#fff,#fbbf24,#67e8f9);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation-name:in,sh;animation-duration:.9s,6s;animation-iteration-count:1,infinite;animation-timing-function:ease,linear}
+@keyframes sh{to{background-position:300% 0}}
+.on h1.a,.on h2.a{animation:in .9s cubic-bezier(.2,.8,.2,1) .3s both,sh 6s linear infinite}
+h2{font-size:clamp(28px,4.4vw,56px)}h1{font-size:clamp(34px,6.5vw,92px);text-align:center;line-height:1.2}
+.g{display:grid;grid-template-columns:1fr 1.2fr;gap:3vw;align-items:center}
+.txt p,.txt li{font-size:clamp(15px,1.7vw,24px);line-height:1.9;color:var(--m)}
+.txt ul{list-style:none;display:grid;gap:1.4vh;margin-top:1vh}
+.txt li{padding:1.4vh 1.4vw;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);color:var(--t)}
+.txt li:before{content:"";display:inline-block;width:10px;height:10px;margin-left:10px;border-radius:50%;background:var(--c2);box-shadow:0 0 12px var(--c2)}
+.cv{position:relative;height:min(62vh,540px);border-radius:26px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px #000a,inset 0 0 70px rgba(34,211,238,.1);overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+.ctl{position:absolute;bottom:12px;left:6%;right:6%;display:flex;gap:12px;align-items:center;color:var(--m);font-size:15px}
+.ctl input{flex:1;accent-color:var(--c2)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;perspective:900px}
+.card{padding:3vh 1.6vw;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.15);text-align:center;transition:transform .4s,box-shadow .4s;cursor:pointer}
+.card:hover{transform:translateY(-10px) rotateX(8deg) rotateY(-6deg);box-shadow:0 25px 50px rgba(34,211,238,.25)}
+.card i{display:block;font-style:normal;font-size:clamp(34px,4.5vw,64px);animation:bob 3s ease-in-out infinite}
+.card b{display:block;font-size:clamp(17px,2vw,28px);margin:1vh 0}.card span{color:var(--m);font-size:clamp(13px,1.4vw,19px);line-height:1.7}
+@keyframes bob{50%{transform:translateY(-8px) scale(1.08)}}
+.atom{width:min(22vh,200px);height:min(22vh,200px);margin:auto;position:relative;transform-style:preserve-3d;animation:spin 12s linear infinite}
+.atom b{position:absolute;inset:0;border:2px solid var(--c1);border-radius:50%;box-shadow:0 0 25px var(--c1),inset 0 0 25px var(--c1)}
+.r1{transform:rotateY(70deg)}.r2{transform:rotateY(70deg) rotateZ(60deg)}.r3{transform:rotateY(70deg) rotateZ(-60deg)}
+.atom i{position:absolute;left:50%;top:50%;width:22%;height:22%;margin:-11%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#fb923c 40%,#dc2626);box-shadow:0 0 60px #f97316}
+@keyframes spin{from{transform:rotateX(20deg) rotateY(0)}to{transform:rotateX(20deg) rotateY(360deg)}}
+.names{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2vh 1.2vw}
+.names span{padding:1vh 1.6vw;border-radius:99px;font-size:clamp(14px,1.9vw,26px);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.4);box-shadow:0 0 20px rgba(34,211,238,.2)}
+.sup{text-align:center;font-size:clamp(16px,2.2vw,30px);color:var(--c2);font-weight:700}
+.ctr{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2.5vh}
+.fm{display:grid;gap:1.6vh}.fm div{padding:2vh 1.5vw;border-radius:16px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.4);font-size:clamp(16px,2.1vw,30px);direction:ltr;text-align:center;font-weight:700;box-shadow:0 0 24px rgba(245,158,11,.15)}
+table{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:clamp(14px,1.7vw,24px);text-align:center}
+th{color:var(--c1)}td{padding:1.4vh .8vw;background:rgba(255,255,255,.06)}td:first-child{border-radius:0 14px 14px 0;font-weight:700}td:last-child{border-radius:14px 0 0 14px}
+tr.a{display:table-row}
+.nav{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);left:0;right:0;display:flex;justify-content:center;align-items:center;gap:16px;z-index:9}
+.nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(8px);transition:.3s}
+.nav button:hover{background:var(--c1);color:#000;transform:scale(1.12);box-shadow:0 0 25px var(--c1)}
+#cnt{color:var(--m);min-width:60px;text-align:center;direction:ltr}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);right:0;height:4px;background:linear-gradient(90deg,var(--c1),var(--c2));box-shadow:0 0 14px var(--c1);transition:width .8s cubic-bezier(.2,.8,.2,1);z-index:9}
+@media(max-width:800px){.g{grid-template-columns:1fr}.cv{height:34vh}.cards{grid-template-columns:repeat(2,1fr)}.s{overflow-y:auto;justify-content:flex-start;padding-top:calc(env(safe-area-inset-top,0px) + 4vh)}}
+</style></head><body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div id="bar"></div>
+<div class="deck">
+
+<section class="s on ctr">
+<div class="a" style="--i:0"><div class="atom"><b class="r1"></b><b class="r2"></b><b class="r3"></b><i></i></div></div>
+<h1 class="a" style="--i:1">درجة الحرارة<br>والطاقة الحرارية</h1>
+<div class="names a" style="--i:2"><span>مروان محمد</span><span>فارس الربيعي</span><span>أحمد يوسف</span><span>أحمد الشبيلي</span><span>خالد ياسين</span><span>بشار زاكي</span></div>
+<p class="sup a" style="--i:3">بإشراف الأستاذ مازن البشيري</p>
+</section>
+
+<section class="s"><h2 class="a">محاور الدرس</h2>
+<div class="cards">
+<div class="card a" style="--i:1" onclick="go(2)"><i>🔥</i><b>الطاقة الحرارية</b><span>حركة الجسيمات وطاقتها</span></div>
+<div class="card a" style="--i:2" onclick="go(4)"><i>🔗</i><b>التوصيل الحراري</b><span>انتقال الطاقة عبر الصلب</span></div>
+<div class="card a" style="--i:3" onclick="go(5)"><i>⚖️</i><b>الاتزان الحراري</b><span>تساوي درجتي الحرارة</span></div>
+<div class="card a" style="--i:4" onclick="go(6)"><i>🌡️</i><b>مقاييس درجة الحرارة</b><span>سلزيوس وفهرنهايت وكلفن</span></div>
+<div class="card a" style="--i:5" onclick="go(8)"><i>♨️</i><b>الحرارة</b><span>الطاقة المنتقلة بين الأجسام</span></div>
+<div class="card a" style="--i:6" onclick="go(9)"><i>🌊</i><b>الحمل الحراري</b><span>تيارات المواد الساخنة والباردة</span></div>
+</div></section>
+
+<section class="s"><h2 class="a">الطاقة الحرارية</h2><div class="g">
+<div class="txt"><ul>
+<li class="a" style="--i:1">جسيمات المادة (ذرات وجزيئات) في حركة عشوائية دائمة.</li>
+<li class="a" style="--i:2">الطاقة الحرارية هي مجموع طاقات الحركة والوضع لجسيمات الجسم.</li>
+<li class="a" style="--i:3">كلما ارتفعت درجة الحرارة زادت سرعة الجسيمات وزادت طاقتها.</li></ul></div>
+<div class="cv a" style="--i:2"><canvas data-d="k"></canvas><div class="ctl"><span>بارد ❄️</span><input type="range" id="t1" min="0" max="100" value="30"><span>🔥 ساخن</span></div></div></div></section>
+
+<section class="s"><h2 class="a">تجربة بالون الهيليوم</h2><div class="g">
+<div class="txt"><ul>
+<li class="a" style="--i:1">ذرات الهيليوم تتصادم باستمرار مع بعضها ومع جدار البالون.</li>
+<li class="a" style="--i:2">عند التسخين تزداد سرعتها فتزداد قوة تصادمها بالجدار.</li>
+<li class="a" style="--i:3">فيتمدد البالون ويزداد حجمه، وعند التبريد ينكمش.</li></ul></div>
+<div class="cv a" style="--i:2"><canvas data-d="b"></canvas><div class="ctl"><span>بارد ❄️</span><input type="range" id="t2" min="0" max="100" value="30"><span>🔥 ساخن</span></div></div></div></section>
+
+<section class="s"><h2 class="a">التوصيل الحراري</h2><div class="g">
+<div class="txt"><ul>
+<li class="a" style="--i:1">انتقال الطاقة الحرارية عبر المادة بتصادم الجسيمات المتجاورة دون انتقال المادة نفسها.</li>
+<li class="a" style="--i:2">يحدث غالباً في المواد الصلبة، والفلزات أفضل موصل للحرارة.</li>
+<li class="a" style="--i:3">المواد العازلة كالخشب والبلاستيك رديئة التوصيل.</li></ul></div>
+<div class="cv a" style="--i:2"><canvas data-d="c"></canvas></div></div></section>
+
+<section class="s"><h2 class="a">الاتزان الحراري</h2><div class="g">
+<div class="txt"><ul>
+<li class="a" style="--i:1">عند تلامس جسمين مختلفين في درجة الحرارة تنتقل الطاقة من الأسخن إلى الأبرد.</li>
+<li class="a" style="--i:2">يستمر الانتقال حتى تتساوى درجتا حرارتهما.</li>
+<li class="a" style="--i:3">عندها يصلان إلى الاتزان الحراري ويتوقف صافي انتقال الطاقة.</li></ul></div>
+<div class="cv a" style="--i:2"><canvas data-d="e"></canvas></div></div></section>
+
+<section class="s"><h2 class="a">مقاييس درجة الحرارة</h2><div class="g">
+<div class="txt"><ul>
+<li class="a" style="--i:1">درجة الحرارة مقياس لمتوسط طاقة الحركة لجسيمات المادة.</li>
+<li class="a" style="--i:2">يقيسها المحرار، إذ يتمدد سائله (زئبق أو كحول) بارتفاعها.</li>
+<li class="a" style="--i:3">ثلاثة مقاييس: سلزيوس وفهرنهايت وكلفن.</li></ul></div>
+<div class="cv a" style="--i:2"><canvas data-d="m"></canvas><div class="ctl"><span>-50°</span><input type="range" id="t3" min="-50" max="120" value="20"><span>120°</span></div></div></div></section>
+
+<section class="s"><h2 class="a">التحويل بين المقاييس</h2><div class="g">
+<div class="fm"><div class="a" style="--i:1">°F = °C × 1.8 + 32</div><div class="a" style="--i:2">°C = (°F − 32) ÷ 1.8</div><div class="a" style="--i:3">K = °C + 273</div></div>
+<table><tr class="a" style="--i:1"><th></th><th>°C</th><th>°F</th><th>K</th></tr>
+<tr class="a" style="--i:2"><td>انصهار الجليد</td><td>0</td><td>32</td><td>273</td></tr>
+<tr class="a" style="--i:3"><td>غليان الماء</td><td>100</td><td>212</td><td>373</td></tr>
+<tr class="a" style="--i:4"><td>الصفر المطلق</td><td>−273</td><td>−460</td><td>0</td></tr></table></div></section>
+
+<section class="s"><h2 class="a">الحرارة</h2><div class="g">
+<div class="txt"><ul>
+<li class="a" style="--i:1">الحرارة هي الطاقة الحرارية المنتقلة من جسم إلى آخر بسبب فرق درجة الحرارة.</li>
+<li class="a" style="--i:2">تنتقل دائماً من الجسم الأسخن إلى الأبرد.</li>
+<li class="a" style="--i:3">تقاس بوحدة الجول (J).</li></ul></div>
+<div class="cv a" style="--i:2"><canvas data-d="h"></canvas></div></div></section>
+
+<section class="s"><h2 class="a">الحمل الحراري</h2><div class="g">
+<div class="txt"><ul>
+<li class="a" style="--i:1">انتقال الطاقة الحرارية في الموائع (السوائل والغازات) بحركة المادة نفسها.</li>
+<li class="a" style="--i:2">المائع الساخن أقل كثافة فيرتفع، والبارد أكثر كثافة فيهبط.</li>
+<li class="a" style="--i:3">ينتج تيارات حمل كغليان الماء والرياح والنسيم.</li></ul></div>
+<div class="cv a" style="--i:2"><canvas data-d="v"></canvas></div></div></section>
+
+<section class="s"><h2 class="a">الفرق بين المفاهيم الثلاثة</h2>
+<div class="cards">
+<div class="card a" style="--i:1"><i>🔥</i><b>الطاقة الحرارية</b><span>مجموع طاقات جسيمات الجسم، وتعتمد على كتلته ونوعه. وحدتها الجول.</span></div>
+<div class="card a" style="--i:2"><i>🌡️</i><b>درجة الحرارة</b><span>متوسط طاقة الحركة للجسيمات، ولا تعتمد على الكمية. وحدتها °C أو K.</span></div>
+<div class="card a" style="--i:3"><i>♨️</i><b>الحرارة</b><span>الطاقة المنتقلة بين جسمين بسبب فرق درجة الحرارة. وحدتها الجول.</span></div>
+</div></section>
+
+<section class="s"><h2 class="a">ملخص الدرس</h2>
+<div class="cards">
+<div class="card a" style="--i:1"><i>🔥</i><b>الطاقة الحرارية</b><span>حركة الجسيمات العشوائية</span></div>
+<div class="card a" style="--i:2"><i>🔗</i><b>التوصيل</b><span>تصادم الجسيمات في الصلب</span></div>
+<div class="card a" style="--i:3"><i>⚖️</i><b>الاتزان</b><span>تساوي درجتي الحرارة</span></div>
+<div class="card a" style="--i:4"><i>🌡️</i><b>المقاييس</b><span>°C و °F و K</span></div>
+<div class="card a" style="--i:5"><i>♨️</i><b>الحرارة</b><span>من الأسخن إلى الأبرد</span></div>
+<div class="card a" style="--i:6"><i>🌊</i><b>الحمل</b><span>تيارات في السوائل والغازات</span></div>
+</div></section>
+
+<section class="s ctr">
+<div class="a" style="--i:0"><div class="atom"><b class="r1"></b><b class="r2"></b><b class="r3"></b><i></i></div></div>
+<h1 class="a" style="--i:1">شكراً لحسن استماعكم</h1>
+<div class="names a" style="--i:2"><span>مروان محمد</span><span>فارس الربيعي</span><span>أحمد يوسف</span><span>أحمد الشبيلي</span><span>خالد ياسين</span><span>بشار زاكي</span></div>
+<p class="sup a" style="--i:3">بإشراف الأستاذ مازن البشيري</p>
+</section>
+</div>
+
+<div class="nav"><button id="pv" aria-label="السابق">→</button><span id="cnt"></span><button id="nx" aria-label="التالي">←</button></div>
+
+<script>
+const S=[...document.querySelectorAll('.s')],D={};let c=0,cv,ctx,W,H;
+const hue=v=>220-220*Math.max(0,Math.min(1,v));
+const tx=(s,x,y,z,col,al='center')=>{ctx.font=`700 ${z}px Tajawal,Tahoma,sans-serif`;ctx.fillStyle=col;ctx.textAlign=al;ctx.fillText(s,x,y)};
+function ball(x,y,r,h,l=60){const g=ctx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,`hsl(${h},100%,88%)`);g.addColorStop(1,`hsl(${h},90%,${l*.55}%)`);ctx.fillStyle=g;ctx.shadowColor=`hsl(${h},100%,60%)`;ctx.shadowBlur=r*1.3;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.shadowBlur=0}
+function cube(x,y,w,h,d,hu){const L=l=>`hsl(${hu},85%,${l}%)`;ctx.shadowColor=L(55);ctx.shadowBlur=30;ctx.fillStyle=L(48);ctx.fillRect(x,y,w,h);ctx.shadowBlur=0;ctx.fillStyle=L(68);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+d,y-d);ctx.lineTo(x+w+d,y-d);ctx.lineTo(x+w,y);ctx.fill();ctx.fillStyle=L(32);ctx.beginPath();ctx.moveTo(x+w,y);ctx.lineTo(x+w+d,y-d);ctx.lineTo(x+w+d,y+h-d);ctx.lineTo(x+w,y+h);ctx.fill()}
+function flame(x,y,t,k=1){for(let j=0;j<5;j++){ctx.fillStyle=`hsla(${15+j*12},100%,${52+j*6}%,.85)`;ctx.beginPath();ctx.ellipse(x+Math.sin(t*9+j)*4*k,y-j*6*k,(17-j*2.8)*k,(32-j*5+Math.sin(t*13+j)*5)*k,0,0,7);ctx.fill()}}
+
+/* الطاقة الحرارية: جسيمات متحركة */
+const P1=Array.from({length:55},()=>({x:Math.random(),y:Math.random(),a:Math.random()*6.28,z:Math.random()}));
+D.k=()=>{const v=t1.value/100;ctx.strokeStyle=`hsla(${hue(v)},100%,60%,.6)`;ctx.lineWidth=3;ctx.shadowColor=`hsl(${hue(v)},100%,60%)`;ctx.shadowBlur=20;ctx.strokeRect(14,14,W-28,H-70);ctx.shadowBlur=0;
+P1.forEach(p=>{const s=.002+.011*v;p.x+=Math.cos(p.a)*s;p.y+=Math.sin(p.a)*s*W/H;if(p.x<.03||p.x>.97){p.a=Math.PI-p.a;p.x=Math.max(.03,Math.min(.97,p.x))}if(p.y<.04||p.y>.84){p.a=-p.a;p.y=Math.max(.04,Math.min(.84,p.y))}ball(p.x*W,p.y*H,5+p.z*6,hue(v*.8+p.z*.2))});
+tx('متوسط سرعة الجسيمات: '+['منخفض','متوسط','عالٍ'][v<.34?0:v<.67?1:2],W/2,H-44-14,16,'#cbd5ff')};
+
+/* بالون الهيليوم */
+const A=Array.from({length:16},()=>{const a=Math.random()*6.28;return{x:(Math.random()-.5)*60,y:(Math.random()-.5)*60,vx:Math.cos(a),vy:Math.sin(a)}});let R=60;
+D.b=t=>{const v=t2.value/100,cx=W/2,cy=H*.4,r=8,Rt=Math.min(W,H)*(.16+.17*v);R+=(Rt-R)*.06;const sp=1+3.2*v;
+ctx.strokeStyle='#cbd5ff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy+R+10);for(let y=0;y<=H*.86-cy-R;y+=8)ctx.lineTo(cx+Math.sin(y/14+t*2.5)*6,cy+R+10+y);ctx.stroke();
+const g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(.5,`hsla(${350-v*40},90%,60%,.35)`);g.addColorStop(1,'hsla(350,90%,45%,.6)');
+ctx.fillStyle=g;ctx.shadowColor='#f43f5e';ctx.shadowBlur=40;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='rgba(255,255,255,.5)';ctx.stroke();
+ctx.fillStyle='#e11d48';ctx.beginPath();ctx.moveTo(cx,cy+R-2);ctx.lineTo(cx-8,cy+R+12);ctx.lineTo(cx+8,cy+R+12);ctx.fill();
+A.forEach(a=>{a.x+=a.vx*sp;a.y+=a.vy*sp;const d=Math.hypot(a.x,a.y),m=R-r-2;if(d>m){const nx=a.x/d,ny=a.y/d,k=a.vx*nx+a.vy*ny;if(k>0){a.vx-=2*k*nx;a.vy-=2*k*ny}a.x=nx*m;a.y=ny*m}});
+for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){const p=A[i],q=A[j],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d<2*r&&d>0){[p.vx,q.vx]=[q.vx,p.vx];[p.vy,q.vy]=[q.vy,p.vy];const o=(2*r-d)/2;p.x-=dx/d*o;p.y-=dy/d*o;q.x+=dx/d*o;q.y+=dy/d*o}}
+A.forEach(a=>ball(cx+a.x,cy+a.y,r,45+v*-20));tx('ذرات الهيليوم He',cx,H-54,17,'#fde68a')};
+
+/* التوصيل الحراري */
+const N=13,h=Array(N).fill(0);let t0=0;
+D.c=t=>{if(t-t0>20){h.fill(0);t0=t}h[0]=1;for(let i=1;i<N;i++)h[i]+=.22*(h[i-1]+(i<N-1?h[i+1]:h[i])-2*h[i]);
+const g=ctx.createLinearGradient(0,H*.36,0,H*.66);g.addColorStop(0,'#64748b');g.addColorStop(.5,'#cbd5e1');g.addColorStop(1,'#475569');ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(W*.14,H*.36,W*.8,H*.28,18);ctx.fill();
+for(let i=0;i<N;i++)for(let r=0;r<2;r++){const x=W*.19+i*(W*.7/(N-1)),y=H*(.44+.12*r);ball(x+Math.sin(t*22+i*1.7+r*2)*h[i]*5,y+Math.cos(t*19+i+r)*h[i]*5,Math.min(11,W/40),215-215*Math.min(1,h[i]*1.25))}
+flame(W*.08,H*.62,t);tx('مصدر الحرارة',W*.08,H*.76,15,'#fdba74');tx('طرف بارد',W*.9,H*.76,15,'#93c5fd');
+ctx.strokeStyle='#fbbf24';ctx.lineWidth=3;ctx.setLineDash([10,8]);ctx.lineDashOffset=-t*30;ctx.beginPath();ctx.moveTo(W*.2,H*.25);ctx.lineTo(W*.8,H*.25);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(W*.8,H*.25);ctx.lineTo(W*.77,H*.22);ctx.lineTo(W*.77,H*.28);ctx.closePath();ctx.fillStyle='#fbbf24';ctx.fill();tx('اتجاه انتقال الطاقة',W/2,H*.19,17,'#fde68a')};
+
+/* الاتزان الحراري */
+D.e=t=>{const tt=t%10,k=Math.exp(-tt*.45),th=50+40*k,tc=50-30*k,v=T=>(T-10)/90;
+cube(W*.1,H*.2,W*.28,H*.24,W*.04,hue(v(th)));cube(W*.62,H*.2,W*.28,H*.24,W*.04,hue(v(tc)));
+tx(th.toFixed(0)+'°',W*.24,H*.35,26,'#fff');tx(tc.toFixed(0)+'°',W*.76,H*.35,26,'#fff');
+const x0=W*.1,x1=W*.9,y0=H*.55,y1=H*.88,Y=T=>y1-(T-15)/80*(y1-y0);ctx.strokeStyle='rgba(255,255,255,.2)';ctx.lineWidth=1;ctx.strokeRect(x0,y0,x1-x0,y1-y0);
+ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(x0,Y(50));ctx.lineTo(x1,Y(50));ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=4;
+[[40,1,'#f87171'],[-30,-1,'#60a5fa']].forEach(([a,,col])=>{ctx.strokeStyle=col;ctx.shadowColor=col;ctx.shadowBlur=14;ctx.beginPath();for(let s=0;s<=tt;s+=.1){const X=x0+s/10*(x1-x0),T=50+a*Math.exp(-s*.45);s?ctx.lineTo(X,Y(T)):ctx.moveTo(X,Y(T))}ctx.stroke()});ctx.shadowBlur=0;
+tx('الزمن ←',x1-20,y1+18,13,'#a5b4e0');tx('درجة الحرارة',x0+40,y0-8,13,'#a5b4e0');
+if(k<.05){ctx.globalAlpha=.6+.4*Math.sin(t*6);tx('✓ اتزان حراري عند 50°',W/2,H*.5,22,'#86efac');ctx.globalAlpha=1}};
+
+/* مقياس الحرارة */
+let cur=20;
+D.m=()=>{cur+=(+t3.value-cur)*.08;const f=(cur+50)/170,x=W*.2,top=H*.07,bot=H*.72;
+ctx.fillStyle='rgba(255,255,255,.1)';ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x-13,top,26,bot-top,13);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(x,bot+22,32,0,7);ctx.fill();ctx.stroke();
+const col=`hsl(${hue(f)},90%,55%)`;ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=26;ctx.beginPath();ctx.arc(x,bot+22,25,0,7);ctx.fill();const y=bot-(bot-top)*f;ctx.fillRect(x-6,y,12,bot-y+6);ctx.shadowBlur=0;
+ctx.strokeStyle='rgba(255,255,255,.5)';for(let i=0;i<=17;i++){const yy=bot-(bot-top)*i/17;ctx.beginPath();ctx.moveTo(x+17,yy);ctx.lineTo(x+(i%5?24:32),yy);ctx.stroke()}
+[['سلزيوس °C',cur],['فهرنهايت °F',cur*1.8+32],['كلفن K',cur+273.15]].forEach(([n,v],i)=>{const bx=W*.4,by=H*(.08+.27*i),bw=W*.52,bh=H*.22;ctx.fillStyle='rgba(255,255,255,.07)';ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(bx,by,bw,bh,16);ctx.fill();ctx.stroke();tx(n,bx+bw/2,by+bh*.34,Math.min(18,W/26),'#a5b4e0');tx(v.toFixed(1),bx+bw/2,by+bh*.82,Math.min(W*.085,44),'#fff')})};
+
+/* انتقال الحرارة */
+D.h=t=>{cube(W*.06,H*.3,W*.24,H*.4,W*.04,5);cube(W*.7,H*.3,W*.24,H*.4,W*.04,215);tx('ساخن 90°',W*.18,H*.52,22,'#fff');tx('بارد 20°',W*.82,H*.52,22,'#fff');
+for(let i=0;i<26;i++){const p=(t*.3+i/26)%1;ctx.globalAlpha=Math.sin(p*Math.PI);ball(W*.34+p*W*.32,H*.5+Math.sin(p*10+i*2)*H*.09,6,35);ctx.globalAlpha=1}
+ctx.fillStyle='#fbbf24';ctx.shadowColor='#fbbf24';ctx.shadowBlur=14;ctx.beginPath();ctx.moveTo(W*.7-6,H*.8);ctx.lineTo(W*.3+6,H*.8);ctx.stroke();ctx.shadowBlur=0;
+tx('الحرارة تنتقل من الساخن إلى البارد  ⟶',W/2,H*.86,18,'#fde68a');ctx.save();ctx.restore()};
+
+/* الحمل الحراري */
+const C=Array.from({length:90},(_,i)=>({ph:Math.random()*6.28,r:.35+Math.random()*.65,s:i%2}));
+D.v=t=>{const g=ctx.createLinearGradient(0,H*.1,0,H*.76);g.addColorStop(0,'rgba(56,189,248,.25)');g.addColorStop(1,'rgba(251,146,60,.3)');ctx.fillStyle=g;ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(W*.08,H*.1,W*.84,H*.66,[8,8,30,30]);ctx.fill();ctx.stroke();flame(W/2,H*.9,t,.9);
+const rx=W*.18,ry=H*.24;C.forEach(p=>{const th=p.ph+t*(.9+.3*p.r),cx=p.s?W*.7:W*.3,cy=H*.43,x=cx+(p.s?-1:1)*rx*p.r*Math.cos(th),y=cy-ry*p.r*Math.sin(th);ball(x,y,5,hue(.15+.85*(1-Math.sin(th))/2))});
+tx('ساخن يرتفع ↑',W*.5,H*.16,15,'#fdba74');tx('بارد يهبط ↓',W*.18,H*.7,15,'#93c5fd');tx('بارد يهبط ↓',W*.82,H*.7,15,'#93c5fd')};
+
+/* التنقل */
+function fit(){cv=S[c].querySelector('canvas');if(!cv)return;const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0);ctx.direction='rtl'}
+function go(n){n=Math.max(0,Math.min(S.length-1,n));c=n;S.forEach((s,i)=>s.className=s.className.replace(/ ?(on|p)\b/g,'')+(i==n?' on':i<n?' p':''));bar.style.width=(n+1)/S.length*100+'%';cnt.textContent=(n+1)+' / '+S.length;cv=null;setTimeout(fit,60)}
+function loop(t){if(cv){ctx.clearRect(0,0,W,H);D[cv.dataset.d](t/1000)}requestAnimationFrame(loop)}
+pv.onclick=()=>go(c-1);nx.onclick=()=>go(c+1);
+addEventListener('keydown',e=>{if(['ArrowLeft','PageDown',' '].includes(e.key))go(c+1);if(['ArrowRight','PageUp'].includes(e.key))go(c-1)});
+let sx=0;addEventListener('touchstart',e=>sx=e.touches[0].clientX);addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>70&&!e.target.closest('input'))go(c+(d<0?1:-1))});
+addEventListener('resize',fit);go(0);requestAnimationFrame(loop);
+</script></body></html>
